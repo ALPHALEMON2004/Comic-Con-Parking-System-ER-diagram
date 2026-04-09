@@ -1,0 +1,115 @@
+Vehichles_Catagory [icon:star, color: blue] {
+  id serial pk
+  Catagory varchar(50) not null
+  Description text
+  requires_charging boolean 
+  
+}
+
+Vehicle [icon: car, color: blue] {
+  id serial pk
+  catagory_id int fk
+  Registartion_No Varchar(10) not null
+  model varchar(50) not null
+  Owner Varchar(50)
+  contact Varchar(10)
+  
+}
+
+Parking_Zone[icon:parking ] {
+  id serial pk
+  Zone_Name Varchar(50) not null
+  type enum['Zone A', 'Zone B', 'Basement', 'Ground',]
+  decription text
+  Total_Capasity int 
+ 
+}
+
+
+
+Parking_Level[color: green] {
+ id serial pk
+ Zone_id int fk
+ Type enum['Level 1','Level 2','Level 3']
+ description text
+}
+
+Parking_Spot_Catagories [ color: green] {
+  id serial pk
+  catagory_name Varchar(50) not null
+  Description text 
+  PriorityLevel enum
+  Admin_access_requirement boolean 
+}
+
+ParkingSpot[color:red]{
+id serial pk
+Spot_No varchar(5) not null
+zone_id int fk 
+Level_id int fk
+catagory_id int fk
+Vehichles_Catagory int fk
+is_ppresent boolean
+is_Active boolean
+}
+P_Ticket[icon:ticket,color:Pink]{
+  id serial pk
+  Code varchar(10) Unique
+  issue_time timestamp
+  Vehicle_id int fk
+  
+
+}
+P_Session[icon:timer,color:orange]{
+id serial pk
+Ticket_id int fk
+vehicl_id int fk
+Spot_id int fk
+spot_catagory_id int fk
+entry_time timestamp
+exit_time timestamp
+status enum['active','done','cancelled']
+
+}
+
+Payment[icon:money,color:green]{
+  id serial pk
+  session_id int fk
+  amount decimal not null
+  method enum['cash','card','online']
+  ststus enum['paid','pending','failed']
+  payment_time timestamp
+  transaction_id varchar(20) not null unique
+   
+}
+
+reserve[icon:azure-reservations,color:gold]{
+  id serial pk
+Reservation_id varchar(20)
+Spot_id int fk
+reserved_from datetime
+reserved_to datetime
+is_Active boolean
+
+
+}
+
+Vehicle.catagory_id > Vehichles_Catagory.id: [color: blue]
+
+ ParkingSpot.zone_id>Parking_Zone.id: [color: black]
+ParkingSpot.Level_id >Parking_Level.id: [color: green]
+ ParkingSpot.catagory_id>Parking_Spot_Catagories.id: [color: green]
+
+ParkingSpot.Vehichles_Catagory>Vehichles_Catagory.id: [color: blue]
+
+P_Ticket.Vehicle_id > Vehicle.id: [color: blue]
+P_Session.Ticket_id >P_Ticket.id: [color: red]
+P_Session.vehicl_id >Vehicle.id: [color: blue]
+
+P_Session.Spot_id > ParkingSpot.id: [color: "#ad2c2c"]
+P_Session.spot_catagory_id >Parking_Spot_Catagories.id: [color: green]
+
+Payment.session_id - P_Session.id: [color: yellow]
+reserve.spot_id>ParkingSpot.id: [color: orange]
+
+Parking_Level.zone_id>Parking_Zone
